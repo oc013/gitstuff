@@ -14,18 +14,17 @@ Output and save the pubkey to github etc:
 cat ~/.ssh/secondaryid.pub
 ```
 
-Edit ssh `~/.ssh/config` and add an alias that uses this new key
+Make git use this key with `core.sshCommand`. Set it on a single repo:
 ```
-Host github.com-secondaryid
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/secondaryid
-    IdentitiesOnly yes
+git config core.sshCommand "ssh -o IdentitiesOnly=yes -i ~/.ssh/secondaryid"
 ```
+Or add it to the `.gitconfig` a directory `includeIf`s (see below) so every repo in that directory picks it up. No `~/.ssh/config` alias needed.
 
-Clone repos using the alias
+`IdentitiesOnly=yes` stops ssh from offering other keys to the remote.
+
+Clone repos with the normal URL
 ```
-git clone git@github.com-secondaryid:oc013/gitstuff.git
+git clone git@github.com:oc013/gitstuff.git
 ```
 
 Generate GPG key
@@ -52,11 +51,13 @@ gpg --armor --export 3AA5C34371567BD2
 
 Use the Script
 --------
-Setup the config file by copying and editing it with the user info you want to apply:
+Setup the config file by copying and editing it with the user info and ssh key for the identity you want to apply:
 ```
 cd ~/repos/gitstuff
 cp config.example config
 ```
+
+The script also applies `core.sshCommand` for `sshkey` so git pushes with that identity's key.
 
 Then from the repo you want to configure and add GPG signing to:
 ```
@@ -92,8 +93,10 @@ Example `~/repos/0secondaryid/.gitconfig`:
         signingkey = ABCDEFGHIJKLMNOP
 [commit]
         gpgsign = true
+[core]
+        sshCommand = ssh -o IdentitiesOnly=yes -i ~/.ssh/secondaryid
 ```
-In this example any commits made from repos inside the directory `~/repos/0secondaryid/` will use the second identity effectively creating a workspace for that identity.
+In this example any commits made from repos inside the directory `~/repos/0secondaryid/` will use the second identity and key, effectively creating a workspace for that identity with less configuration required as you add new repos to it.
 
 See also
 --------

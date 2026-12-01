@@ -9,5 +9,8 @@ useremail="101832295+oc013@users.noreply.github.com"
 #the gpg key to sign commits with
 gpgkeyid="3AA5C34371567BD2"
 
+#ssh key to use with github, sets core.sshCommand
+sshkey="secondaryid"
+
 #set to 1 to apply globally
 applyglobal=0

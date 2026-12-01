@@ -21,3 +21,7 @@ git config ${globalflag} user.name ${username}
 git config ${globalflag} user.email ${useremail}
 git config ${globalflag} user.signingkey ${gpgkeyid}
 git config ${globalflag} commit.gpgsign true
+
+if [[ -n "${sshkey}" ]]; then
+    git config ${globalflag} core.sshCommand "ssh -o IdentitiesOnly=yes -i ~/.ssh/${sshkey}"
+fi
